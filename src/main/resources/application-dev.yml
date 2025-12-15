@@ -1,0 +1,62 @@
+# ============================================
+# Dev 환경 설정 (개발 서버)
+# ============================================
+
+spring:
+  # 데이터베이스 설정
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: validate  # 스키마 검증만
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+
+  # 메일 설정
+  mail:
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+
+  # Redis 설정
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+      timeout: 3000ms
+
+# 이메일 설정
+email:
+  verification:
+    base-url: ${EMAIL_BASE_URL:https://dev-api.lostark-clone.com}
+
+# CORS 설정
+cors:
+  allowed-origins: ${CORS_ORIGINS:https://dev.lostark-clone.com}
+
+# 로깅 설정
+logging:
+  level:
+    root: INFO
+    com.lostark.clone: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+    max-size: 10MB
+    max-history: 30

@@ -1,1 +1,70 @@
-spring.application.name=lostarkclone
+spring:
+  application:
+    name: lostark-clone
+
+  # ???? ??
+  profiles:
+    active: local
+
+  # JPA ?? ??
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        default_batch_fetch_size: 100
+    open-in-view: false
+
+  # ?? ?? (Gmail SMTP)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# JWT ??
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-please-change-this-in-production-environment}
+  access-token-expiration: 3600000  # 1?? (???)
+  refresh-token-expiration: 604800000  # 7? (???)
+
+# ??? ?? ??
+email:
+  verification:
+    expiration: 86400000  # 24?? (???)
+
+# Stove API ?? (????? ?? API)
+stove:
+  api:
+    base-url: https://developer-lostark.game.onstove.com
+    key: ${STOVE_API_KEY}
+
+# ?? ??
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# CORS ??
+cors:
+  allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
+
+# Actuator ?? (????)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
